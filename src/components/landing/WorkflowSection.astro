@@ -1,0 +1,73 @@
+---
+import { Lightbulb, CalendarDays, Clapperboard, ChartNoAxesCombined } from '@lucide/vue';
+---
+
+<section id="workflow" class="mx-auto max-w-7xl px-6 py-8">
+  <div class="flex flex-col justify-center items-center gap-3">
+    <div>
+      <span class="mb-4 rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-600">
+        How It Works
+      </span>
+    </div>
+
+    <h2 class="text-center text-2xl font-semibold md:text-4xl">From idea to published content.</h2>
+
+    <p class="text-center text-gray-500 text-sm font-normal lg:text-base">
+      A simple workflow to turn your creative ideas into meaningful content.
+    </p>
+  </div>
+
+  <div class="mt-10 grid grid-cols-1 gap-4 items-center sm:grid-cols-2 lg:grid-cols-11">
+    <article class="flex flex-col gap-3 p-5 col-span-2">
+      <div class="flex flex-col items-center gap-2">
+        <span class="text-xs font-semibold text-slate-500">01</span>
+        <Lightbulb size={28} class="text-blue-600" />
+      </div>
+      <div class="flex flex-col items-center gap-2">
+        <h3 class="text-base font-semibold">Capture</h3>
+        <span class="text-sm text-slate-500 text-center">
+          Save and organize ideas whenever inspiration strikes.
+        </span>
+      </div>
+    </article>
+    <div class="h-px flex-1 bg-slate-200 hidden lg:block"></div>
+    <article class="flex flex-col gap-3 p-5 col-span-2">
+      <div class="flex flex-col items-center gap-2">
+        <span class="text-xs font-semibold text-slate-500">02</span>
+        <CalendarDays size={28} class="text-blue-600" />
+      </div>
+      <div class="flex flex-col items-center gap-2">
+        <h3 class="text-base font-semibold">Plan</h3>
+        <span class="text-sm text-slate-500 text-center">
+          Select your ideas and schedule upcoming content.
+        </span>
+      </div>
+    </article>
+    <div class="h-px flex-1 bg-slate-200 hidden lg:block"></div>
+    <article class="flex flex-col gap-3 p-5 col-span-2">
+      <div class="flex flex-col items-center gap-2">
+        <span class="text-xs font-semibold text-slate-500">03</span>
+        <Clapperboard size={28} class="text-blue-600" />
+      </div>
+      <div class="flex flex-col items-center gap-2">
+        <h3 class="text-base font-semibold">Create</h3>
+        <span class="text-sm text-slate-500 text-center">
+          Manage your content production from scripting to editing.
+        </span>
+      </div>
+    </article>
+    <div class="h-px flex-1 bg-slate-200 hidden lg:block"></div>
+    <article class="flex flex-col gap-3 p-5 col-span-2">
+      <div class="flex flex-col items-center gap-2">
+        <span class="text-xs font-semibold text-slate-500">04</span>
+        <ChartNoAxesCombined size={28} class="text-blue-600" />
+      </div>
+      <div class="flex flex-col items-center gap-2">
+        <h3 class="text-base font-semibold">Publish & Analyze</h3>
+        <span class="text-sm text-slate-500 text-center">
+          Publish your content and evaluate its performance.
+        </span>
+      </div>
+    </article>
+  </div>
+</section>
