@@ -1,0 +1,48 @@
+---
+import { Lightbulb, CalendarDays, Clapperboard, ChartNoAxesCombined } from '@lucide/vue';
+---
+
+<section id="features" class="mx-auto max-w-7xl px-6 py-8">
+  <div class="flex flex-col justify-center items-center gap-3">
+    <div>
+      <span class="mb-4 rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-600">
+        Our Features
+      </span>
+    </div>
+
+    <h2 class="text-center text-2xl font-semibold md:text-4xl">
+      Everything you need to create with purpose.
+    </h2>
+
+    <p class="text-center text-gray-500 text-sm font-normal lg:text-base">
+      One workspace to organize your ideas, plan your content, and track your creative journey.
+    </p>
+  </div>
+
+  <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="flex flex-col gap-2 border border-slate-200 rounded-xl p-5 shadow-md transition-colors hover:bg-slate-50">
+      <Lightbulb class="mb-2 text-blue-600" />
+      <span class="text-base font-semibold text-slate-900">Content Ideas</span>
+      <span class="text-sm font-normal text-slate-500">
+        Capture and organize your creative ideas.
+      </span>
+    </div>
+    <div class="flex flex-col gap-2 border border-slate-200 rounded-xl p-5 shadow-md transition-colors hover:bg-slate-50">
+      <CalendarDays class="mb-2 text-blue-600" />
+      <span class="text-base font-semibold text-slate-900">Content Calendar</span>
+      <span class="text-sm font-normal text-slate-500">Plan your publishing schedule.</span>
+    </div>
+    <div class="flex flex-col gap-2 border border-slate-200 rounded-xl p-5 shadow-md transition-colors hover:bg-slate-50">
+      <Clapperboard class="mb-2 text-blue-600" />
+      <span class="text-base font-semibold text-slate-900">Production Management</span>
+      <span class="text-sm font-normal text-slate-500">
+        Manage your content production workflow.
+      </span>
+    </div>
+    <div class="flex flex-col gap-2 border border-slate-200 rounded-xl p-5 shadow-md transition-colors hover:bg-slate-50">
+      <ChartNoAxesCombined class="mb-2 text-blue-600" />
+      <span class="text-base font-semibold text-slate-900">Content Analytics</span>
+      <span class="text-sm font-normal text-slate-500">Understand your content performance.</span>
+    </div>
+  </div>
+</section>
