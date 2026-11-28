@@ -1,5 +1,12 @@
 ---
 import PublicLayout from '@/layouts/PublicLayout.astro';
+
+import HeroSection from '@/components/landing/HeroSection.astro';
+import DashboardPreview from '@/components/landing/DashboardPreview.astro';
+import FeaturesSection from '@/components/landing/FeaturesSection.astro';
+import WorkflowSection from '@/components/landing/WorkflowSection.astro';
+import CTASection from '@/components/landing/CTASection.astro';
+
 import '@/styles/global.css';
 ---
 
@@ -16,6 +23,12 @@ import '@/styles/global.css';
     <PublicLayout
       title="Your Creative Workspace"
       description="Organize your ideas, plan your content, and manage your creative journey with Creator Studio."
-    />
+    >
+      <HeroSection />
+      <DashboardPreview />
+      <FeaturesSection />
+      <WorkflowSection />
+      <CTASection />
+    </PublicLayout>
   </body>
 </html>

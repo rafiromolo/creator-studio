@@ -1,16 +1,19 @@
 ---
 import Navbar from '@/components/landing/Navbar.astro';
+import Footer from '@/components/landing/Footer.astro';
 
 interface Props {
   title: string;
   description?: string;
   showNavbar?: boolean;
+  showFooter?: boolean;
 }
 
 const {
   title,
   description = 'Your personal space to organize ideas, plan content, and manage your creative journey.',
   showNavbar = true,
+  showFooter = true,
 } = Astro.props;
 ---
 
@@ -28,6 +31,14 @@ const {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body class="min-h-screen bg-background font-sans text-foreground antialiased">
-    <div class="flex min-h-screen flex-col">{showNavbar && <Navbar />}</div>
+    <div class="flex min-h-screen flex-col">
+      {showNavbar && <Navbar />}
+
+      <main class="flex-1">
+        <slot />
+      </main>
+
+      {showFooter && <Footer />}
+    </div>
   </body>
 </html>
