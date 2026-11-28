@@ -1,5 +1,8 @@
 ---
 import PublicLayout from '@/layouts/PublicLayout.astro';
+
+import HeroSection from '@/components/landing/HeroSection.astro';
+
 import '@/styles/global.css';
 ---
 
@@ -16,6 +19,8 @@ import '@/styles/global.css';
     <PublicLayout
       title="Your Creative Workspace"
       description="Organize your ideas, plan your content, and manage your creative journey with Creator Studio."
-    />
+    >
+      <HeroSection />
+    </PublicLayout>
   </body>
 </html>
