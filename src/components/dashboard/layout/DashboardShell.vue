@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onBeforeMount, watch } from 'vue';
+import { ref, onMounted, onBeforeUnmount, watch } from 'vue';
 import Sidebar from './Sidebar.vue';
 import Header from './Header.vue';
 
@@ -55,7 +55,7 @@ onMounted(() => {
   window.addEventListener('keydown', handleEscape);
 });
 
-onBeforeMount(() => {
+onBeforeUnmount(() => {
   mediaQuery?.removeEventListener('change', handleMediaChange);
   window.removeEventListener('keydown', handleEscape);
 
