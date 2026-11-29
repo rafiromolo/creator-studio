@@ -4,16 +4,7 @@ import DashboardLayout from '@/layouts/DashboardLayout.astro';
 import '@/styles/global.css';
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Dashboard | Creator Studio</title>
-  </head>
-  <body>
-    <DashboardLayout title="Dashboard" />
-  </body>
-</html>
+<DashboardLayout title="Dashboard">
+  <h1 class="text-2xl font-bold">Welcome back!</h1>
+  <p class="mt-2 text-slate-500">Here's what's happening with your creator account.</p>
+</DashboardLayout>

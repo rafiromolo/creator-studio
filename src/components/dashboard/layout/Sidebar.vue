@@ -12,6 +12,7 @@ import { ref } from 'vue';
 
 const props = defineProps<{
   currentPath: string;
+  isCollapsed: boolean;
 }>();
 
 const navigation = [
@@ -55,9 +56,6 @@ const bottomNavigation = [
   },
 ];
 
-const isCollapsed = ref(false);
-const isMobileOpen = ref(false);
-
 const isActive = (href: string) => {
   if (href === '/dashboard') {
     return props.currentPath === href;
@@ -68,16 +66,21 @@ const isActive = (href: string) => {
 </script>
 
 <template>
-  <aside class="flex h-screen w-[256px] shrink-0 flex-col border-r border-slate-200 px-6 py-4">
+  <aside
+    :class="[
+      'flex h-screen shrink-0 flex-col border-r border-slate-200 px-3 py-4',
+      isCollapsed ? 'w-18' : 'w-[256px]',
+    ]"
+  >
     <!-- Brand / Logo -->
-    <div class="mb-8 flex shrink-0 items-center gap-2">
+    <div class="mb-8 flex h-8 shrink-0 items-center gap-2 px-2">
       <div
         class="bg-primary text-primary-foreground flex size-6 items-center justify-center rounded-lg"
       >
-        <span class="text-base font-bold">C</span>
+        <span class="text-base font-bold tracking-tight">C</span>
       </div>
 
-      <span class="text-base font-semibold tracking-tight">Creator Studio</span>
+      <span v-if="!isCollapsed" class="text-base font-semibold tracking-tight">Creator Studio</span>
     </div>
 
     <!-- Main Navigation -->
@@ -89,15 +92,17 @@ const isActive = (href: string) => {
           :key="item.href"
           :href="item.href"
           :aria-current="isActive(item.href) ? 'page' : undefined"
+          :title="isCollapsed ? item.label : undefined"
           :class="[
-            'flex items-center gap-2 rounded-lg px-2 py-2',
+            'flex items-center gap-2 rounded-lg py-2 transition-colors',
+            isCollapsed ? 'justify-center px-2' : 'px-2',
             isActive(item.href)
               ? 'bg-blue-100 text-blue-700'
               : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
           ]"
         >
-          <component :is="item.icon" size="20" />
-          <span class="text-sm font-semibold">{{ item.label }}</span>
+          <component :is="item.icon" size="20" class="shrink-0" />
+          <span v-if="!isCollapsed" class="text-sm font-semibold">{{ item.label }}</span>
         </a>
       </nav>
 
@@ -108,15 +113,17 @@ const isActive = (href: string) => {
           :key="item.href"
           :href="item.href"
           :aria-current="isActive(item.href) ? 'page' : undefined"
+          :title="isCollapsed ? item.label : undefined"
           :class="[
-            'flex items-center gap-2 rounded-lg px-2 py-2',
+            'flex items-center gap-2 rounded-lg py-2 transition-colors',
+            isCollapsed ? 'justify-center px-2' : 'px-2',
             isActive(item.href)
               ? 'bg-blue-100 text-blue-700'
               : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
           ]"
         >
-          <component :is="item.icon" size="20" />
-          <span class="text-sm font-semibold">{{ item.label }}</span>
+          <component :is="item.icon" size="20" class="shrink-0" />
+          <span v-if="!isCollapsed" class="text-sm font-semibold">{{ item.label }}</span>
         </a>
       </nav>
     </div>
