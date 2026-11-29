@@ -74,7 +74,7 @@ const isActive = (href: string) => {
 <template>
   <aside
     :class="[
-      'flex h-screen shrink-0 flex-col border-r border-slate-200 px-3 py-4 transition-all duration-300 ease-in-out md:static md:z-auto md:h-screen md:translate-x-0',
+      'flex h-screen shrink-0 flex-col border-r border-slate-200 bg-white px-3 py-4 transition-all duration-300 ease-in-out md:static md:z-auto md:h-screen md:translate-x-0',
       isCollapsed ? 'w-18' : 'w-[256px]',
       isMobileOpen ? 'translate-x-0' : '-translate-x-full',
     ]"
