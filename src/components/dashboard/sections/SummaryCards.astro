@@ -1,0 +1,49 @@
+---
+import { CircleUserRound, ThumbsUp, MessageCircleMore, ChevronUp, Circle } from '@lucide/vue';
+
+const summaryCard = [
+  {
+    label: 'Followers',
+    icon: CircleUserRound,
+    number: 834401,
+    diff: 20.13,
+    bg: 'bg-blue-100',
+    color: 'text-blue-600',
+  },
+  {
+    label: 'Likes',
+    icon: ThumbsUp,
+    number: 761201,
+    diff: 7.65,
+    bg: 'bg-red-100',
+    color: 'text-red-600',
+  },
+  {
+    label: 'Comments',
+    icon: MessageCircleMore,
+    number: 12421,
+    diff: 12.65,
+    bg: 'bg-green-100',
+    color: 'text-green-600',
+  },
+];
+---
+
+<section class="py-4 grid grid-cols-1 gap-3 md:grid-cols-3">
+  {summaryCard.map((item) => (
+    <div class="bg-white p-4 rounded-lg shadow-md flex flex-col gap-2">
+      <div class="flex items-center gap-2">
+        <item.icon class={`py-1 rounded-sm ${item.bg} ${item.color}`} />
+        <h5 class="text-sm font-medium tracking-wide">{item.label}</h5>
+      </div>
+
+      <p class="font-bold text-3xl">{item.number.toLocaleString('id-ID')}</p>
+
+      <div class="flex gap-1 items-center">
+        <ChevronUp size={16} class="text-emerald-600" />
+        <span class="text-emerald-600 text-xs font-semibold">{item.diff}%</span>
+        <span class="text-xs text-slate-500">than last week</span>
+      </div>
+    </div>
+  ))}
+</section>

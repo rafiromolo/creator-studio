@@ -1,10 +1,11 @@
 ---
 import DashboardLayout from '@/layouts/DashboardLayout.astro';
 
-import '@/styles/global.css';
+import WelcomeSection from '@/components/dashboard/sections/WelcomeSection.astro';
+import SummaryCards from '@/components/dashboard/sections/SummaryCards.astro';
 ---
 
 <DashboardLayout title="Dashboard">
-  <h1 class="text-2xl font-bold">Welcome back!</h1>
-  <p class="mt-2 text-slate-500">Here's what's happening with your creator account.</p>
+  <WelcomeSection />
+  <SummaryCards />
 </DashboardLayout>
