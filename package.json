@@ -22,11 +22,13 @@
     "@tailwindcss/vite": "^4.3.5",
     "@vueuse/core": "^15.1.0",
     "astro": "^7.4.13",
+    "chart.js": "^4.6.2",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "reka-ui": "^2.11.0",
     "tailwindcss": "^4.3.5",
-    "vue": "^3.5.46"
+    "vue": "^3.5.46",
+    "vue-chartjs": "^5.3.7"
   },
   "devDependencies": {
     "prettier": "^3.10.1",
