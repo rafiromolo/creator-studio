@@ -3,9 +3,17 @@ import DashboardLayout from '@/layouts/DashboardLayout.astro';
 
 import WelcomeSection from '@/components/dashboard/sections/WelcomeSection.astro';
 import SummaryCards from '@/components/dashboard/sections/SummaryCards.astro';
+import AccountInsight from '@/components/dashboard/sections/AccountInsight.vue';
+import BestContent from '@/components/dashboard/sections/BestContent.astro';
 ---
 
 <DashboardLayout title="Dashboard">
   <WelcomeSection />
   <SummaryCards />
+  <div class="grid grid-cols-1 md:grid-cols-3">
+    <div class="md:col-span-2">
+      <AccountInsight client:load />
+      <BestContent />
+    </div>
+  </div>
 </DashboardLayout>

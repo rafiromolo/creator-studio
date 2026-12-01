@@ -83,7 +83,16 @@ onBeforeUnmount(() => {
       @close-mobile="closeMobileSidebar"
     />
 
-    <main class="flex min-w-0 flex-1 flex-col">
+    <main
+      :class="['min-h-screen transition-all duration-300', isCollapsed ? 'md:ml-18' : 'md:ml-64']"
+    >
+      <div
+        :class="[
+          'fixed top-0 right-0 z-30 transition-all duration-300',
+          isCollapsed ? 'md:left-18' : 'md:left-64',
+          'left-0',
+        ]"
+      ></div>
       <Header
         :pageTitle="pageTitle"
         :isCollapsed="isCollapsed"
