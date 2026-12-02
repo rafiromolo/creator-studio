@@ -10,25 +10,13 @@ import CTASection from '@/components/landing/CTASection.astro';
 import '@/styles/global.css';
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Astro</title>
-  </head>
-  <body>
-    <PublicLayout
-      title="Your Creative Workspace"
-      description="Organize your ideas, plan your content, and manage your creative journey with Creator Studio."
-    >
-      <HeroSection />
-      <DashboardPreview />
-      <FeaturesSection />
-      <WorkflowSection />
-      <CTASection />
-    </PublicLayout>
-  </body>
-</html>
+<PublicLayout
+  title="Your Creative Workspace"
+  description="Organize your ideas, plan your content, and manage your creative journey."
+>
+  <HeroSection />
+  <DashboardPreview />
+  <FeaturesSection />
+  <WorkflowSection />
+  <CTASection />
+</PublicLayout>
