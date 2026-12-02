@@ -88,7 +88,7 @@ onBeforeUnmount(() => {
     >
       <div
         :class="[
-          'fixed top-0 right-0 z-30 transition-all duration-300',
+          'top-0 right-0 z-30 transition-all duration-300',
           isCollapsed ? 'md:left-18' : 'md:left-64',
           'left-0',
         ]"
