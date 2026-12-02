@@ -64,7 +64,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="flex min-h-screen bg-slate-50">
+  <div class="flex min-h-screen bg-blue-50/40">
     <Transition name="fade">
       <button
         v-if="isMobileOpen"
