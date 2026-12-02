@@ -84,7 +84,10 @@ onBeforeUnmount(() => {
     />
 
     <main
-      :class="['min-h-screen transition-all duration-300', isCollapsed ? 'md:ml-18' : 'md:ml-64']"
+      :class="[
+        'min-h-screen flex-1 transition-all duration-300',
+        isCollapsed ? 'md:ml-18' : 'md:ml-64',
+      ]"
     >
       <div
         :class="[
