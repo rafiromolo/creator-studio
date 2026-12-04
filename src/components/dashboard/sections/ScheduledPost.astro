@@ -4,27 +4,27 @@ import { CircleEllipsis } from '@lucide/vue';
 const scheduledPosts = [
   {
     title: 'Review Monokrom Sela Cahaya',
-    dateTime: '07-12-2026 10:00 AM',
+    dateTime: '2026-12-07T10:00:00+07:00',
     imageUrl: 'https://via.placeholder.com/150',
   },
   {
     title: 'Review Monokrom Hujan Sore',
-    dateTime: '09-12-2026 10:00 AM',
+    dateTime: '2026-12-07T10:00:00+07:00',
     imageUrl: 'https://via.placeholder.com/150',
   },
   {
     title: 'Review Scarlett Biru Samudra',
-    dateTime: '11-12-2026 10:00 AM',
+    dateTime: '2026-12-07T10:00:00+07:00',
     imageUrl: 'https://via.placeholder.com/150',
   },
   {
     title: 'Review Scarlett Cotton Hug',
-    dateTime: '11-12-2026 10:00 AM',
+    dateTime: '2026-12-07T10:00:00+07:00',
     imageUrl: 'https://via.placeholder.com/150',
   },
   {
     title: 'FunWalk IKAPENS',
-    dateTime: '14-12-2026 10:00 AM',
+    dateTime: '2026-12-07T10:00:00+07:00',
     imageUrl: 'https://via.placeholder.com/150',
   },
 ];
@@ -50,7 +50,9 @@ const scheduledPosts = [
           </div>
           <div class="flex flex-col gap-1">
             <p class="text-sm font-semibold">{item.title}</p>
-            <p class="text-xs text-slate-500">{item.dateTime}</p>
+            <p class="text-xs text-slate-500">
+              {new Intl.DateTimeFormat('id-ID').format(new Date(item.dateTime))}
+            </p>
           </div>
         </div>
       ))}
