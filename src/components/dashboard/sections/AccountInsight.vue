@@ -144,8 +144,8 @@ const chartOptions = {
 </script>
 
 <template>
-  <section class="py-4">
-    <div class="rounded-lg bg-white p-4 shadow-md">
+  <section class="flex flex-1 flex-col py-4">
+    <div class="flex-1 rounded-lg bg-white p-4 shadow-md">
       <!-- Header -->
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
