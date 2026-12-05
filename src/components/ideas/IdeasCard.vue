@@ -11,25 +11,6 @@ const tabs = [
   { label: 'Ready to Produce', value: 'ready' },
 ];
 
-const statusConfig = {
-  inbox: {
-    label: 'Inbox',
-    class: 'bg-slate-100 text-slate-600',
-  },
-  in_development: {
-    label: 'In Development',
-    class: 'bg-blue-100 text-blue-700',
-  },
-  ready: {
-    label: 'Ready to Produce',
-    class: 'bg-green-100 text-green-700',
-  },
-  archived: {
-    label: 'Archived',
-    class: 'bg-gray-100 text-gray-500',
-  },
-} as const;
-
 const filteredIdeas = computed(() => {
   if (activeTab.value === 'all') {
     return contentIdeas.filter((idea) => idea.status !== 'archived');
