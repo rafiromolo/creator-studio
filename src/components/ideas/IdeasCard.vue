@@ -1,0 +1,55 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue';
+import { contentIdeas } from '@/data/ideas';
+
+const activeTab = ref('all');
+
+const tabs = [
+  { label: 'All Ideas', value: 'all' },
+  { label: 'Inbox', value: 'inbox' },
+  { label: 'In Development', value: 'in_development' },
+  { label: 'Ready to Produce', value: 'ready' },
+];
+
+const filteredIdeas = computed(() => {
+  if (activeTab.value === 'all') {
+    return contentIdeas.filter((idea: any) => idea.status !== 'archived');
+  }
+
+  return contentIdeas.filter((idea: any) => idea.status === activeTab.value);
+});
+</script>
+
+<template>
+  <div class="mt-4 flex gap-6 border-b">
+    <button
+      v-for="tab in tabs"
+      :key="tab.value"
+      @click="activeTab = tab.value"
+      class="border-b-2 px-1 pb-3 text-sm font-medium transition-colors"
+      :class="
+        activeTab === tab.value
+          ? 'border-blue-600 text-blue-600'
+          : 'border-transparent text-slate-500 hover:text-slate-800'
+      "
+    >
+      {{ tab.label }}
+    </button>
+  </div>
+
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    <article v-for="idea in contentIdeas" :key="idea.id" class="rounded-lg bg-white p-4 shadow-sm">
+      <span class="text-xs font-medium text-blue-600">
+        {{ idea.status }}
+      </span>
+
+      <h3 class="mt-2 font-semibold text-slate-900">{{ idea.title }}</h3>
+
+      <p class="mt-1 text-sm text-slate-500">{{ idea.description }}</p>
+
+      <span class="mt-3 inline-block rounded-full bg-slate-100 px-3 py-1 text-xs">{{
+        idea.category.name
+      }}</span>
+    </article>
+  </div>
+</template>
