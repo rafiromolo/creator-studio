@@ -11,13 +11,36 @@ const tabs = [
   { label: 'Ready to Produce', value: 'ready' },
 ];
 
+const statusConfig = {
+  inbox: {
+    label: 'Inbox',
+    class: 'bg-slate-100 text-slate-600',
+  },
+  in_development: {
+    label: 'In Development',
+    class: 'bg-blue-100 text-blue-700',
+  },
+  ready: {
+    label: 'Ready to Produce',
+    class: 'bg-green-100 text-green-700',
+  },
+  archived: {
+    label: 'Archived',
+    class: 'bg-gray-100 text-gray-500',
+  },
+} as const;
+
 const filteredIdeas = computed(() => {
   if (activeTab.value === 'all') {
-    return contentIdeas.filter((idea: any) => idea.status !== 'archived');
+    return contentIdeas.filter((idea) => idea.status !== 'archived');
   }
 
-  return contentIdeas.filter((idea: any) => idea.status === activeTab.value);
+  return contentIdeas.filter((idea) => idea.status === activeTab.value);
 });
+
+const getStatusLabel = (status: string) => {
+  return tabs.find((tab) => tab.value === status)?.label ?? status;
+};
 </script>
 
 <template>
@@ -37,10 +60,10 @@ const filteredIdeas = computed(() => {
     </button>
   </div>
 
-  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-    <article v-for="idea in contentIdeas" :key="idea.id" class="rounded-lg bg-white p-4 shadow-sm">
+  <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    <article v-for="idea in filteredIdeas" :key="idea.id" class="rounded-lg bg-white p-4 shadow-sm">
       <span class="text-xs font-medium text-blue-600">
-        {{ idea.status }}
+        {{ getStatusLabel(idea.status) }}
       </span>
 
       <h3 class="mt-2 font-semibold text-slate-900">{{ idea.title }}</h3>
