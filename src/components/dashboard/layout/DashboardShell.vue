@@ -64,7 +64,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="flex min-h-screen bg-blue-50/40">
+  <div class="flex min-h-screen bg-blue-500/10">
     <Transition name="fade">
       <button
         v-if="isMobileOpen"
@@ -86,7 +86,7 @@ onBeforeUnmount(() => {
     <main
       :class="[
         'min-h-screen flex-1 transition-all duration-300',
-        isCollapsed ? 'md:ml-18' : 'md:ml-64',
+        isCollapsed ? 'md:ml-18' : 'md:ml-54',
       ]"
     >
       <div
