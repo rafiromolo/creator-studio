@@ -1,7 +1,13 @@
 ---
 import DashboardLayout from '@/layouts/DashboardLayout.astro';
+
+import CalendarHeader from '@/components/calendar/CalendarHeader.vue';
+import CalendarTable from '@/components/calendar/CalendarTable.vue';
 ---
 
-<DashboardLayout title="Dashboard">
-  <h1 class="text-lg">kontol</h1>
+<DashboardLayout title="Content Calendar">
+  <div class="p-6 rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <CalendarHeader client:load />
+    <CalendarTable client:load />
+  </div>
 </DashboardLayout>
