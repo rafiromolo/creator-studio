@@ -3,9 +3,23 @@ import DashboardLayout from '@/layouts/DashboardLayout.astro';
 
 import WelcomeSection from '@/components/dashboard/sections/WelcomeSection.astro';
 import SummaryCards from '@/components/dashboard/sections/SummaryCards.astro';
+import AccountInsight from '@/components/dashboard/sections/AccountInsight.vue';
+import BestContent from '@/components/dashboard/sections/BestContent.astro';
+import ScheduledPost from '@/components/dashboard/sections/ScheduledPost.astro';
+import ContentPipeline from '@/components/dashboard/sections/ContentPipeline.astro';
 ---
 
 <DashboardLayout title="Dashboard">
   <WelcomeSection />
   <SummaryCards />
+  <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+    <div class="min-w-0 lg:col-span-2 flex flex-col">
+      <AccountInsight client:load />
+      <BestContent />
+    </div>
+    <div class="flex flex-col">
+      <ScheduledPost />
+      <ContentPipeline />
+    </div>
+  </div>
 </DashboardLayout>
