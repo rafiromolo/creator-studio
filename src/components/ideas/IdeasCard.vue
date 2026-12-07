@@ -57,7 +57,7 @@ const getStatusLabel = (status: string) => {
     <article
       v-for="idea in filteredIdeas"
       :key="idea.id"
-      class="rounded-lg border border-slate-200 bg-white p-4 shadow-sm"
+      class="rounded-2xl border border-slate-200 bg-blue-200/10 px-3 pt-2 pb-3 shadow-md backdrop-blur-xl"
     >
       <span class="text-xs font-medium text-blue-600">{{ getStatusLabel(idea.status) }}</span>
 
@@ -65,9 +65,10 @@ const getStatusLabel = (status: string) => {
 
       <p class="mt-1 text-sm text-slate-500">{{ idea.description }}</p>
 
-      <span class="mt-3 inline-block rounded-full bg-slate-100 px-3 py-1 text-xs">{{
-        idea.category.name
-      }}</span>
+      <span
+        class="mt-3 inline-block rounded-full border border-slate-700/10 bg-blue-100/40 px-3 py-1 text-xs font-semibold backdrop-blur-2xl"
+        >{{ idea.category.name }}</span
+      >
     </article>
   </div>
 </template>

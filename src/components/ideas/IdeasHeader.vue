@@ -1,12 +1,39 @@
 <script lang="ts" setup>
-import { ref, watch } from 'vue';
+import { ref, computed } from 'vue';
 import { Plus } from '@lucide/vue';
 import IdeaFromDialog from '@/components/ideas/IdeaFormDialog.vue';
+import { contentIdeas } from '@/data/ideas';
 
 const isDialogOpen = ref(false);
 
+const categories = computed(() => {
+  const categoryMap = new Map();
+
+  contentIdeas.forEach((idea) => {
+    categoryMap.set(idea.category.id, {
+      id: idea.category.id,
+      name: idea.category.name,
+    });
+  });
+
+  return Array.from(categoryMap.values());
+});
+
 const openIdeaFormDialog = () => {
   isDialogOpen.value = true;
+};
+
+const closeIdeaFormDialog = () => {
+  isDialogOpen.value = false;
+};
+
+const handleCreateIdea = (payload: {
+  title: string;
+  description: string;
+  categoryId: string;
+  priority: 'low' | 'medium' | 'high';
+}) => {
+  closeIdeaFormDialog();
 };
 </script>
 
@@ -20,7 +47,7 @@ const openIdeaFormDialog = () => {
 
       <button
         type="button"
-        class="flex cursor-pointer items-center gap-2 rounded-lg bg-blue-600 px-2 py-1 text-white hover:bg-blue-700"
+        class="flex cursor-pointer items-center gap-2 rounded-lg bg-blue-600 px-3 py-1 text-white hover:bg-blue-700"
         @click="openIdeaFormDialog"
       >
         <Plus class="w-4" />
@@ -28,6 +55,11 @@ const openIdeaFormDialog = () => {
       </button>
     </div>
 
-    <IdeaFromDialog :is-open="isDialogOpen" />
+    <IdeaFromDialog
+      :is-open="isDialogOpen"
+      :categories="categories"
+      @close="closeIdeaFormDialog"
+      @submit="handleCreateIdea"
+    />
   </section>
 </template>
