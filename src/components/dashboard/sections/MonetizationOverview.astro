@@ -6,38 +6,38 @@ const revenue = {
   growth: '+14.2%',
   partnerships: 3,
   sources: [
-    { label: 'Brand Deals', percentage: 65, color: 'bg-violet-600' },
-    { label: 'AdSense', percentage: 25, color: 'bg-slate-500' },
-    { label: 'Affiliate', percentage: 10, color: 'bg-slate-300' },
+    { label: 'Brand Deals', percentage: 65, color: 'bg-primary' },
+    { label: 'AdSense', percentage: 25, color: 'bg-outline' },
+    { label: 'Affiliate', percentage: 10, color: 'bg-outline/40' },
   ],
 };
 ---
 
-<section class="flex h-full flex-col gap-5 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+<section class="flex h-full flex-col gap-5 rounded-xl border border-border bg-card p-5 shadow-sm">
   <header class="flex items-center justify-between">
-    <h2 class="text-lg font-semibold text-slate-900">Monetization Overview</h2>
-    <Wallet size={19} class="text-violet-600" />
+    <h2 class="text-lg font-semibold text-foreground">Monetization Overview</h2>
+    <Wallet size={19} class="text-primary" />
   </header>
 
-  <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
-    <p class="text-xs font-medium text-slate-500">Monthly Revenue</p>
+  <div class="rounded-lg border border-border bg-muted/50 p-4">
+    <p class="text-xs font-medium text-muted-foreground">Monthly Revenue</p>
 
     <div class="mt-2 flex flex-wrap items-center justify-between gap-2">
-      <p class="text-2xl font-bold tracking-tight text-slate-900">{revenue.total}</p>
+      <p class="text-2xl font-bold tracking-tight text-foreground">{revenue.total}</p>
 
-      <span class="text-xs font-semibold text-emerald-600">{revenue.growth}</span>
+      <span class="text-xs font-semibold text-success">{revenue.growth}</span>
     </div>
   </div>
 
   <div class="flex items-center justify-between gap-2">
-    <span class="text-sm text-slate-500">Active Partnership</span>
-    <span class="text-sm font-semibold text-slate-900">{revenue.partnerships} campaigns</span>
+    <span class="text-sm text-muted-foreground">Active Partnership</span>
+    <span class="text-sm font-semibold text-foreground">{revenue.partnerships} campaigns</span>
   </div>
 
-  <div class="border-t border-slate-100 pt-4">
-    <h3 class="mb-4 text-sm font-semibold text-slate-800">Revenue Mix</h3>
+  <div class="border-t border-border/60 pt-4">
+    <h3 class="mb-4 text-sm font-semibold text-foreground">Revenue Mix</h3>
 
-    <div class="flex h-2.5 overflow-hidden rounded-full bg-slate-100">
+    <div class="flex h-2.5 overflow-hidden rounded-full bg-muted">
       {revenue.sources.map((source) => (
         <div
           class={`h-full ${source.color}`}
@@ -50,12 +50,12 @@ const revenue = {
     <div class="mt-4 flex flex-col gap-3">
       {revenue.sources.map((source) => (
         <div class="flex items-center justify-between">
-          <span class="flex items-center gap-2 text-xs text-slate-500">
+          <span class="flex items-center gap-2 text-xs text-muted-foreground">
             <span class={`size-2.5 rounded-full ${source.color}`} />
             {source.label}
           </span>
 
-          <span class="text-xs font-semibold tabular-nums text-slate-800">
+          <span class="text-xs font-semibold tabular-nums text-foreground">
             {source.percentage}%
           </span>
         </div>
