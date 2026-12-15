@@ -74,7 +74,7 @@ const isActive = (href: string) => {
 <template>
   <aside
     :class="[
-      'fixed inset-y-0 left-0 z-50 flex h-screen shrink-0 flex-col border-r border-slate-200 bg-white p-4 transition-all duration-300 ease-in-out md:translate-x-0',
+      'border-sidebar-border bg-sidebar fixed inset-y-0 left-0 z-50 flex h-screen shrink-0 flex-col border-r p-4 transition-all duration-300 ease-in-out md:translate-x-0',
       isCollapsed ? 'w-18' : 'w-64',
       isMobileOpen ? 'translate-x-0' : '-translate-x-full',
     ]"
@@ -98,7 +98,7 @@ const isActive = (href: string) => {
 
     <button
       type="button"
-      class="rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 md:hidden"
+      class="text-muted-foreground hover:bg-muted rounded-lg p-2 transition md:hidden"
       aria-label="Close sidebar"
       @click="emit('closeMobile')"
     >
@@ -119,8 +119,8 @@ const isActive = (href: string) => {
             'flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
             isCollapsed ? 'md:justify-center md:px-0' : '',
             isActive(item.href)
-              ? 'bg-blue-100 text-blue-700'
-              : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
+              ? 'bg-sidebar-accent text-sidebar-accent-foreground'
+              : 'text-muted-foreground hover:bg-muted hover:text-foreground',
           ]"
           @click="emit('navigate')"
         >
@@ -143,8 +143,8 @@ const isActive = (href: string) => {
             'flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold transition-colors',
             isCollapsed ? 'md:justify-center md:px-0' : '',
             isActive(item.href)
-              ? 'bg-blue-100 text-blue-700'
-              : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
+              ? 'bg-sidebar-accent text-sidebar-accent-foreground'
+              : 'text-muted-foreground hover:bg-muted hover:text-foreground',
           ]"
           @click="emit('navigate')"
         >

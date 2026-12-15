@@ -64,12 +64,12 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="flex min-h-screen bg-slate-50">
+  <div class="bg-background flex min-h-screen">
     <Transition name="fade">
       <button
         v-if="isMobileOpen"
         type="button"
-        class="fixed inset-0 z-40 bg-slate-950/40 md:hidden"
+        class="bg-scrim fixed inset-0 z-40 md:hidden"
         aria-label="Close sidebar"
         @click="closeMobileSidebar"
       />
