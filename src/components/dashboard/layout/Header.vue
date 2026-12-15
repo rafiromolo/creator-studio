@@ -14,7 +14,7 @@ const emit = defineEmits<{
 
 <template>
   <header
-    class="sticky top-3 z-30 mx-3 flex h-16 shrink-0 items-center justify-between rounded-2xl border border-slate-200 bg-white px-2 shadow-sm backdrop-blur-md transition-all duration-300 md:mx-6 md:px-6"
+    class="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-slate-200 bg-white px-4 md:px-8"
   >
     <div class="flex min-w-0 items-center gap-3">
       <button
@@ -26,9 +26,7 @@ const emit = defineEmits<{
         class="shrink-0 rounded-lg p-2 text-slate-600 transition-colors hover:cursor-pointer hover:bg-slate-100"
       >
         <Menu v-if="isMobile" :size="20" />
-
-        <PanelLeftOpen v-if="isCollapsed" :size="20" />
-
+        <PanelLeftOpen v-else-if="isCollapsed" :size="20" />
         <PanelLeftClose v-else :size="20" />
       </button>
       <h2 class="truncate text-lg font-semibold">{{ props.pageTitle }}</h2>
