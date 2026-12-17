@@ -1,0 +1,9 @@
+---
+import DashboardLayout from '@/layouts/DashboardLayout.astro';
+
+import ProductionBoard from '@/components/production/ProductionBoard.vue';
+---
+
+<DashboardLayout title="Content Production">
+  <ProductionBoard client:load />
+</DashboardLayout>
