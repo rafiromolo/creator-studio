@@ -1,74 +1,91 @@
 <script lang="ts" setup>
-import { computed, ref } from 'vue';
-import { contentIdeas } from '@/data/ideas';
+import { computed } from 'vue';
+import { ArrowRight, CircleCheck } from '@lucide/vue';
+import { ideaStatusLabels, type ContentIdea, type IdeaStatus } from '@/data/ideas';
 
-type TabValue = (typeof tabs)[number]['value'];
-const activeTab = ref<TabValue>('all');
+const props = defineProps<{
+  idea: ContentIdea;
+}>();
 
-const tabs = [
-  { label: 'All Ideas', value: 'all' },
-  { label: 'Inbox', value: 'inbox' },
-  { label: 'In Development', value: 'in_development' },
-  { label: 'Ready to Produce', value: 'ready' },
-] as const;
+const emit = defineEmits<{
+  edit: [idea: ContentIdea];
+  move: [id: string];
+}>();
 
-const filteredIdeas = computed(() => {
-  if (activeTab.value === 'all') {
-    return contentIdeas.filter((idea) => idea.status !== 'archived');
-  }
-
-  return contentIdeas.filter((idea) => idea.status === activeTab.value);
-});
-
-const tabCounts = computed(() => ({
-  all: contentIdeas.filter((idea) => idea.status !== 'archived').length,
-
-  inbox: contentIdeas.filter((idea) => idea.status === 'inbox').length,
-
-  in_development: contentIdeas.filter((idea) => idea.status === 'in_development').length,
-
-  ready: contentIdeas.filter((idea) => idea.status === 'ready').length,
-}));
-
-const getStatusLabel = (status: string) => {
-  return tabs.find((tab) => tab.value === status)?.label ?? status;
+const badgeClasses: Record<IdeaStatus, string> = {
+  inbox: 'bg-surface-container text-muted-foreground',
+  in_development: 'bg-secondary text-secondary-foreground',
+  ready: 'bg-primary-container text-on-primary-container',
+  in_production: 'bg-success text-success-foreground',
+  archived: 'bg-surface-container text-muted-foreground',
 };
+
+// UTC agar hasil render server dan browser sama (menghindari hydration mismatch).
+const formattedDate = computed(() =>
+  new Date(props.idea.updatedAt).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
+);
+
+const isInProduction = computed(() => props.idea.status === 'in_production');
 </script>
 
 <template>
-  <div class="mb-4 flex gap-6 border-b">
-    <button
-      v-for="tab in tabs"
-      :key="tab.value"
-      @click="activeTab = tab.value"
-      class="cursor-pointer border-b-2 px-1 pb-3 text-sm font-medium transition-colors"
-      :class="
-        activeTab === tab.value
-          ? 'border-blue-600 text-blue-600'
-          : 'border-transparent text-slate-500 hover:text-slate-800'
-      "
-    >
-      {{ tab.label }}
-      <span>({{ tabCounts[tab.value] }})</span>
-    </button>
-  </div>
+  <article
+    class="border-border bg-card flex h-full flex-col justify-between gap-4 rounded-lg border p-6 shadow-sm"
+  >
+    <div class="flex flex-col gap-3">
+      <header class="flex items-start justify-between gap-2">
+        <span
+          role="status"
+          :class="[
+            'inline-flex items-center gap-1 rounded-full px-2 py-1',
+            badgeClasses[idea.status],
+          ]"
+        >
+          <CircleCheck v-if="isInProduction" class="size-3" aria-hidden="true" />
+          <span class="text-label-sm">{{ ideaStatusLabels[idea.status] }}</span>
+        </span>
+        <span class="text-body-sm text-muted-foreground">{{ formattedDate }}</span>
+      </header>
 
-  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-    <article
-      v-for="idea in filteredIdeas"
-      :key="idea.id"
-      class="rounded-2xl border border-slate-200 bg-blue-200/10 px-3 pt-2 pb-3 shadow-md backdrop-blur-xl"
-    >
-      <span class="text-xs font-medium text-blue-600">{{ getStatusLabel(idea.status) }}</span>
+      <div class="flex flex-col gap-1">
+        <h3 class="text-title-lg text-foreground">{{ idea.title }}</h3>
+        <p class="text-body-md text-muted-foreground">{{ idea.description }}</p>
+      </div>
 
-      <h3 class="mt-2 font-semibold text-slate-900">{{ idea.title }}</h3>
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        <span class="text-label-sm bg-surface-container text-muted-foreground rounded-md px-2 py-1">
+          {{ idea.category.name }}
+        </span>
+        <span class="text-label-sm bg-surface-container text-muted-foreground rounded-md px-2 py-1">
+          {{ idea.platform }}
+        </span>
+      </div>
+    </div>
 
-      <p class="mt-1 text-sm text-slate-500">{{ idea.description }}</p>
-
-      <span
-        class="mt-3 inline-block rounded-full border border-slate-700/10 bg-blue-100/40 px-3 py-1 text-xs font-semibold backdrop-blur-2xl"
-        >{{ idea.category.name }}</span
+    <footer class="border-border flex items-center justify-between gap-2 border-t pt-3">
+      <button
+        type="button"
+        class="border-border bg-card text-foreground text-label-md hover:bg-muted transition-state focus-visible:ring-ring inline-flex cursor-pointer items-center gap-1 rounded-md border px-3 py-1 focus-visible:ring-2 focus-visible:outline-none"
+        @click="emit('edit', idea)"
       >
-    </article>
-  </div>
+        Edit
+      </button>
+
+      <span v-if="isInProduction" class="text-label-md text-success">Moved to Board</span>
+      <button
+        v-else
+        type="button"
+        class="bg-primary text-primary-foreground text-label-md transition-state focus-visible:ring-ring inline-flex cursor-pointer items-center gap-1 rounded-md px-3 py-1 hover:opacity-90 focus-visible:ring-2 focus-visible:outline-none"
+        @click="emit('move', idea.id)"
+      >
+        <span>Move to Production</span>
+        <ArrowRight class="size-3.5" aria-hidden="true" />
+      </button>
+    </footer>
+  </article>
 </template>

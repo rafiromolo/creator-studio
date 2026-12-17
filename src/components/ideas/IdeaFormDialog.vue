@@ -1,22 +1,24 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { X } from '@lucide/vue';
+import { ideaPlatforms, type ContentIdea, type IdeaPlatform } from '@/data/ideas';
 
 interface Category {
   id: string;
   name: string;
 }
 
-interface IdeaForm {
+export interface IdeaForm {
   title: string;
   description: string;
   categoryId: string;
-  priority: 'low' | 'medium' | 'high';
+  platform: IdeaPlatform;
 }
 
 const props = defineProps<{
   isOpen: boolean;
   categories: Category[];
+  idea?: ContentIdea | null;
 }>();
 
 const emit = defineEmits<{
@@ -24,20 +26,26 @@ const emit = defineEmits<{
   submit: [payload: IdeaForm];
 }>();
 
-const form = ref<IdeaForm>({
+const isEditing = computed(() => !!props.idea);
+
+const emptyForm = (): IdeaForm => ({
   title: '',
   description: '',
   categoryId: '',
-  priority: 'medium',
+  platform: ideaPlatforms[0],
 });
 
+const form = ref<IdeaForm>(emptyForm());
+
 const resetForm = () => {
-  form.value = {
-    title: '',
-    description: '',
-    categoryId: '',
-    priority: 'medium',
-  };
+  form.value = props.idea
+    ? {
+        title: props.idea.title,
+        description: props.idea.description,
+        categoryId: props.idea.category.id,
+        platform: props.idea.platform,
+      }
+    : emptyForm();
 };
 
 watch(
@@ -60,6 +68,9 @@ const handleSubmit = () => {
     description: form.value.description.trim(),
   });
 };
+
+const fieldClasses =
+  'border-border bg-card text-foreground text-body-md focus:border-primary focus:ring-primary-container transition-state w-full rounded-md border px-3 py-2 focus:ring-2 focus:outline-none';
 </script>
 
 <template>
@@ -67,109 +78,93 @@ const handleSubmit = () => {
     <Transition name="modal">
       <div
         v-if="isOpen"
-        class="fixed inset-0 z-100 flex items-center justify-center bg-slate-950/40 p-4 backdrop-blur-sm"
+        class="bg-scrim fixed inset-0 z-100 flex items-center justify-center p-4"
         @click.self="closeModal"
         @keydown.esc="closeModal"
       >
         <div
-          class="w-full max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="idea-dialog-title"
+          class="border-border bg-card flex w-full max-w-lg flex-col gap-5 rounded-lg border p-6 shadow-lg"
         >
-          <!-- Modal Header -->
-          <div class="flex items-center justify-between border-b border-slate-100 px-6 py-5">
-            <div>
-              <h2 class="text-lg font-semibold text-slate-900">New Idea</h2>
-              <p class="mt-1 text-sm text-slate-500">Capture and organize your content idea.</p>
+          <header class="flex items-start justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h2 id="idea-dialog-title" class="text-headline-md text-foreground">
+                {{ isEditing ? 'Edit Content Idea' : 'New Content Idea' }}
+              </h2>
+              <p class="text-body-sm text-muted-foreground">
+                Save a concept with its category and target platform.
+              </p>
             </div>
 
             <button
               type="button"
-              aria-label="Close modal"
-              class="cursor-pointer rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+              aria-label="Close dialog"
+              class="text-muted-foreground hover:bg-muted hover:text-foreground transition-state focus-visible:ring-ring inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md focus-visible:ring-2 focus-visible:outline-none"
               @click="closeModal"
             >
-              <X :size="20" />
+              <X class="size-4" aria-hidden="true" />
             </button>
-          </div>
+          </header>
 
-          <!-- Modal Form -->
-          <form @submit.prevent="handleSubmit">
-            <div class="space-y-5 px-6 py-5">
-              <!-- Title -->
-              <div class="space-y-2">
-                <label for="idea-title" class="text-sm font-medium text-slate-700">
-                  Title <span class="text-red-500">*</span>
+          <form class="flex flex-col gap-4" @submit.prevent="handleSubmit">
+            <div class="flex flex-col gap-1">
+              <label for="idea-title" class="text-label-md text-foreground">
+                Title <span class="text-destructive">*</span>
+              </label>
+              <input
+                id="idea-title"
+                v-model="form.title"
+                type="text"
+                maxlength="150"
+                required
+                autofocus
+                placeholder="e.g., Studio Acoustic Panel DIY"
+                :class="[fieldClasses, 'placeholder:text-outline']"
+              />
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label for="idea-description" class="text-label-md text-foreground">
+                Description
+              </label>
+              <textarea
+                id="idea-description"
+                v-model="form.description"
+                rows="3"
+                placeholder="Brief summary of the hook, angle, or key takeaways..."
+                :class="[fieldClasses, 'placeholder:text-outline resize-none']"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div class="flex flex-col gap-1">
+                <label for="idea-category" class="text-label-md text-foreground">
+                  Category <span class="text-destructive">*</span>
                 </label>
-
-                <input
-                  id="idea-title"
-                  v-model="form.title"
-                  type="text"
-                  maxlength="150"
-                  required
-                  autofocus
-                  placeholder="Give your idea a clear title..."
-                  class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm transition outline-none placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10"
-                />
-              </div>
-
-              <!-- Description -->
-              <div class="space-y-2">
-                <label for="idea-description" class="text-sm font-medium text-slate-700">
-                  Description
-                </label>
-
-                <textarea
-                  id="idea-description"
-                  v-model="form.description"
-                  rows="4"
-                  placeholder="Describe your content idea..."
-                  class="w-full resize-none rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm transition outline-none placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10"
-                />
-              </div>
-
-              <!-- Category -->
-              <div class="space-y-2">
-                <label for="idea-category" class="text-sm font-medium text-slate-700">
-                  Category <span class="text-red-500">*</span>
-                </label>
-
-                <select
-                  id="idea-category"
-                  v-model="form.categoryId"
-                  required
-                  class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm transition outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10"
-                >
+                <select id="idea-category" v-model="form.categoryId" required :class="fieldClasses">
                   <option value="" disabled>Select category</option>
-
                   <option v-for="category in categories" :key="category.id" :value="category.id">
                     {{ category.name }}
                   </option>
                 </select>
               </div>
 
-              <!-- Priority -->
-              <div class="space-y-2">
-                <label for="idea-priority" class="text-sm font-medium text-slate-700">
-                  Priority
-                </label>
-
-                <select
-                  id="idea-priority"
-                  v-model="form.priority"
-                  class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm transition outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10"
-                >
-                  <option value="low">Low</option>
-                  <option value="medium">Medium</option>
-                  <option value="high">High</option>
+              <div class="flex flex-col gap-1">
+                <label for="idea-platform" class="text-label-md text-foreground">Platform</label>
+                <select id="idea-platform" v-model="form.platform" :class="fieldClasses">
+                  <option v-for="platform in ideaPlatforms" :key="platform" :value="platform">
+                    {{ platform }}
+                  </option>
                 </select>
               </div>
             </div>
 
-            <!-- Modal Footer -->
-            <div class="flex justify-end gap-3 border-t border-slate-100 bg-slate-50/50 px-6 py-4">
+            <footer class="border-border flex items-center justify-end gap-3 border-t pt-3">
               <button
                 type="button"
-                class="cursor-pointer rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+                class="border-border bg-card text-foreground text-label-lg hover:bg-muted transition-state focus-visible:ring-ring cursor-pointer rounded-md border px-4 py-2 focus-visible:ring-2 focus-visible:outline-none"
                 @click="closeModal"
               >
                 Cancel
@@ -178,11 +173,11 @@ const handleSubmit = () => {
               <button
                 type="submit"
                 :disabled="!form.title.trim() || !form.categoryId"
-                class="cursor-pointer rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                class="bg-primary text-primary-foreground text-label-lg transition-state focus-visible:ring-ring cursor-pointer rounded-md px-4 py-2 hover:opacity-90 focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
               >
-                Create Idea
+                Save Idea
               </button>
-            </div>
+            </footer>
           </form>
         </div>
       </div>

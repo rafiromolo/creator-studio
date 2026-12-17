@@ -1,65 +1,30 @@
 <script lang="ts" setup>
-import { ref, computed } from 'vue';
 import { Plus } from '@lucide/vue';
-import IdeaFromDialog from '@/components/ideas/IdeaFormDialog.vue';
-import { contentIdeas } from '@/data/ideas';
 
-const isDialogOpen = ref(false);
-
-const categories = computed(() => {
-  const categoryMap = new Map();
-
-  contentIdeas.forEach((idea) => {
-    categoryMap.set(idea.category.id, {
-      id: idea.category.id,
-      name: idea.category.name,
-    });
-  });
-
-  return Array.from(categoryMap.values());
-});
-
-const openIdeaFormDialog = () => {
-  isDialogOpen.value = true;
-};
-
-const closeIdeaFormDialog = () => {
-  isDialogOpen.value = false;
-};
-
-const handleCreateIdea = (payload: {
-  title: string;
-  description: string;
-  categoryId: string;
-  priority: 'low' | 'medium' | 'high';
-}) => {
-  closeIdeaFormDialog();
-};
+const emit = defineEmits<{
+  add: [];
+}>();
 </script>
 
 <template>
-  <section class="mb-6">
-    <div class="flex items-center justify-between">
-      <div class="flex flex-col gap-1">
-        <h2 class="text-2xl font-bold text-slate-900">Content Ideas</h2>
-        <p class="text-sm text-slate-500">Manage and develop your creative ideas.</p>
-      </div>
-
-      <button
-        type="button"
-        class="flex cursor-pointer items-center gap-2 rounded-lg bg-blue-600 px-3 py-1 text-white hover:bg-blue-700"
-        @click="openIdeaFormDialog"
-      >
-        <Plus class="w-4" />
-        <span class="text-sm font-semibold">New Idea</span>
-      </button>
+  <section
+    aria-label="Page header"
+    class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center"
+  >
+    <div class="flex flex-col gap-1">
+      <h2 class="text-headline-lg text-foreground">Idea Bank</h2>
+      <p class="text-body-md text-muted-foreground">
+        Capture, organize, and refine content concepts before moving them into production.
+      </p>
     </div>
 
-    <IdeaFromDialog
-      :is-open="isDialogOpen"
-      :categories="categories"
-      @close="closeIdeaFormDialog"
-      @submit="handleCreateIdea"
-    />
+    <button
+      type="button"
+      class="bg-primary text-primary-foreground text-label-lg transition-state focus-visible:ring-ring focus-visible:ring-offset-background inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md px-4 py-2 hover:opacity-90 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none active:scale-[0.98]"
+      @click="emit('add')"
+    >
+      <Plus class="size-4" aria-hidden="true" />
+      <span>Add New Idea</span>
+    </button>
   </section>
 </template>

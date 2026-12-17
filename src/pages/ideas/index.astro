@@ -1,13 +1,11 @@
 ---
 import DashboardLayout from '@/layouts/DashboardLayout.astro';
 
-import IdeasHeader from '@/components/ideas/IdeasHeader.vue';
-import IdeasCard from '@/components/ideas/IdeasCard.vue';
+import IdeasBoard from '@/components/ideas/IdeasBoard.vue';
 ---
 
 <DashboardLayout title="Content Ideas">
-  <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-    <IdeasHeader client:load />
-    <IdeasCard client:load />
+  <div>
+    <IdeasBoard client:load />
   </div>
 </DashboardLayout>
