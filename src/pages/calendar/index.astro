@@ -1,13 +1,11 @@
 ---
 import DashboardLayout from '@/layouts/DashboardLayout.astro';
 
-import CalendarHeader from '@/components/calendar/CalendarHeader.vue';
-import CalendarTable from '@/components/calendar/CalendarTable.vue';
+import CalendarBoard from '@/components/calendar/CalendarBoard.vue';
 ---
 
 <DashboardLayout title="Content Calendar">
-  <div class="py-4">
-    <CalendarHeader client:load />
-    <CalendarTable client:load />
+  <div>
+    <CalendarBoard client:only="vue" />
   </div>
 </DashboardLayout>

@@ -1,62 +1,30 @@
+<script lang="ts" setup>
+import { Plus } from '@lucide/vue';
+
+const emit = defineEmits<{
+  create: [];
+}>();
+</script>
+
 <template>
-  <section class="mb-6">
-    <div class="grid grid-cols-1 gap-3 md:grid-cols-4">
-      <div class="bg-white p-4 rounded-lg shadow-md flex flex-col gap-2">
-        <div class="flex items-center gap-2">
-          <!-- <item.icon class={`py-1 rounded-sm ${item.bg} ${item.color}`} /> -->
-          <h5 class="text-sm font-medium tracking-wide">Total Task</h5>
-        </div>
-
-        <p class="font-bold text-3xl">10</p>
-
-        <!-- <div class="flex gap-1 items-center">
-          <ChevronUp size={16} class="text-emerald-600" />
-          <span class="text-emerald-600 text-xs font-semibold">{item.diff}%</span>
-          <span class="text-xs text-slate-500">than last week</span>
-        </div> -->
-      </div>
-      <div class="bg-white p-4 rounded-lg shadow-md flex flex-col gap-2">
-        <div class="flex items-center gap-2">
-          <!-- <item.icon class={`py-1 rounded-sm ${item.bg} ${item.color}`} /> -->
-          <h5 class="text-sm font-medium tracking-wide">Total Task</h5>
-        </div>
-
-        <p class="font-bold text-3xl">10</p>
-
-        <!-- <div class="flex gap-1 items-center">
-          <ChevronUp size={16} class="text-emerald-600" />
-          <span class="text-emerald-600 text-xs font-semibold">{item.diff}%</span>
-          <span class="text-xs text-slate-500">than last week</span>
-        </div> -->
-      </div>
-      <div class="bg-white p-4 rounded-lg shadow-md flex flex-col gap-2">
-        <div class="flex items-center gap-2">
-          <!-- <item.icon class={`py-1 rounded-sm ${item.bg} ${item.color}`} /> -->
-          <h5 class="text-sm font-medium tracking-wide">Total Task</h5>
-        </div>
-
-        <p class="font-bold text-3xl">10</p>
-
-        <!-- <div class="flex gap-1 items-center">
-          <ChevronUp size={16} class="text-emerald-600" />
-          <span class="text-emerald-600 text-xs font-semibold">{item.diff}%</span>
-          <span class="text-xs text-slate-500">than last week</span>
-        </div> -->
-      </div>
-      <div class="bg-white p-4 rounded-lg shadow-md flex flex-col gap-2">
-        <div class="flex items-center gap-2">
-          <!-- <item.icon class={`py-1 rounded-sm ${item.bg} ${item.color}`} /> -->
-          <h5 class="text-sm font-medium tracking-wide">Total Task</h5>
-        </div>
-
-        <p class="font-bold text-3xl">10</p>
-
-        <!-- <div class="flex gap-1 items-center">
-          <ChevronUp size={16} class="text-emerald-600" />
-          <span class="text-emerald-600 text-xs font-semibold">{item.diff}%</span>
-          <span class="text-xs text-slate-500">than last week</span>
-        </div> -->
-      </div>
+  <section
+    aria-label="Page header"
+    class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center"
+  >
+    <div class="flex flex-col gap-1">
+      <h2 class="text-headline-lg text-foreground">Publication Schedule</h2>
+      <p class="text-body-md text-muted-foreground">
+        Plan, balance, and track upcoming content releases across all social channels.
+      </p>
     </div>
+
+    <button
+      type="button"
+      class="bg-primary text-primary-foreground text-label-lg transition-state focus-visible:ring-ring focus-visible:ring-offset-background inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md px-4 py-2 hover:opacity-90 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none active:scale-[0.98]"
+      @click="emit('create')"
+    >
+      <Plus class="size-4" aria-hidden="true" />
+      <span>Create Schedule</span>
+    </button>
   </section>
 </template>
