@@ -1,0 +1,11 @@
+---
+import DashboardLayout from '@/layouts/DashboardLayout.astro';
+
+import CalendarBoard from '@/components/calendar/CalendarBoard.vue';
+---
+
+<DashboardLayout title="Content Calendar">
+  <div>
+    <CalendarBoard client:only="vue" />
+  </div>
+</DashboardLayout>

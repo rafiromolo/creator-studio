@@ -1,0 +1,11 @@
+---
+import DashboardLayout from '@/layouts/DashboardLayout.astro';
+
+import IdeasBoard from '@/components/ideas/IdeasBoard.vue';
+---
+
+<DashboardLayout title="Content Ideas">
+  <div>
+    <IdeasBoard client:load />
+  </div>
+</DashboardLayout>

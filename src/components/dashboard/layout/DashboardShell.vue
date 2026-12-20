@@ -64,12 +64,12 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="flex min-h-screen bg-blue-50/40">
+  <div class="bg-background flex min-h-screen">
     <Transition name="fade">
       <button
         v-if="isMobileOpen"
         type="button"
-        class="fixed inset-0 z-40 bg-slate-950/40 md:hidden"
+        class="bg-scrim fixed inset-0 z-40 md:hidden"
         aria-label="Close sidebar"
         @click="closeMobileSidebar"
       />
@@ -85,17 +85,10 @@ onBeforeUnmount(() => {
 
     <main
       :class="[
-        'min-h-screen flex-1 transition-all duration-300',
+        'min-h-screen min-w-0 flex-1 transition-all duration-300',
         isCollapsed ? 'md:ml-18' : 'md:ml-64',
       ]"
     >
-      <div
-        :class="[
-          'top-0 right-0 z-30 transition-all duration-300',
-          isCollapsed ? 'md:left-18' : 'md:left-64',
-          'left-0',
-        ]"
-      ></div>
       <Header
         :pageTitle="pageTitle"
         :isCollapsed="isCollapsed"
